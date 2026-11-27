@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#vintagehistory:has_mudcats",
+  "spawners": {
+    "type": "vintagehistory:mudcat",
+    "weight": 580,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

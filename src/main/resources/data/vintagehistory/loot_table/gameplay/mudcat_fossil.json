@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        { "type": "minecraft:item", "name": "minecraft:bone", "weight": 45 },
+        { "type": "minecraft:item", "name": "minecraft:flint", "weight": 30 },
+        { "type": "minecraft:item", "name": "minecraft:clay_ball", "weight": 15 },
+        { "type": "minecraft:item", "name": "minecraft:nautilus_shell", "weight": 5 },
+        { "type": "minecraft:item", "name": "vintagehistory:flyer_fossil", "weight": 20 },
+        { "type": "minecraft:item", "name": "vintagehistory:carnivore_fossil", "weight": 20 },
+        { "type": "minecraft:item", "name": "vintagehistory:herbivore_fossil", "weight": 20 },
+        { "type": "minecraft:item", "name": "vintagehistory:aquatic_fossil", "weight": 20 },
+        { "type": "minecraft:item", "name": "vintagehistory:insect_fossil", "weight": 20 }
+      ]
+    }
+  ]
+}

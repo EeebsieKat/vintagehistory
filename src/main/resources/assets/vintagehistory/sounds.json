@@ -1,0 +1,52 @@
+{
+  "entity.velociraptor.ambient": {
+    "subtitle": "subtitles.vintagehistory.velociraptor.ambient",
+    "sounds": [
+      { "name": "minecraft:entity.chicken.ambient", "type": "event", "pitch": 0.55 }
+    ]
+  },
+  "entity.velociraptor.hurt": {
+    "subtitle": "subtitles.vintagehistory.velociraptor.hurt",
+    "sounds": [
+      { "name": "minecraft:entity.chicken.hurt", "type": "event", "pitch": 0.6 }
+    ]
+  },
+  "entity.velociraptor.death": {
+    "subtitle": "subtitles.vintagehistory.velociraptor.death",
+    "sounds": [
+      { "name": "minecraft:entity.chicken.death", "type": "event", "pitch": 0.55 }
+    ]
+  },
+  "entity.velociraptor.hiss": {
+    "subtitle": "subtitles.vintagehistory.velociraptor.hiss",
+    "sounds": [
+      { "name": "minecraft:entity.cat.hiss", "type": "event", "pitch": 0.8 }
+    ]
+  },
+  "entity.velociraptor.bite": {
+    "subtitle": "subtitles.vintagehistory.velociraptor.bite",
+    "sounds": [
+      { "name": "minecraft:entity.fox.bite", "type": "event" }
+    ]
+  },
+  "entity.mudcat.ambient": {
+    "subtitle": "subtitles.vintagehistory.mudcat.ambient",
+    "sounds": [ { "name": "minecraft:entity.frog.ambient", "type": "event", "pitch": 0.6 } ]
+  },
+  "entity.mudcat.hurt": {
+    "subtitle": "subtitles.vintagehistory.mudcat.hurt",
+    "sounds": [ { "name": "minecraft:entity.frog.hurt", "type": "event", "pitch": 0.7 } ]
+  },
+  "entity.mudcat.death": {
+    "subtitle": "subtitles.vintagehistory.mudcat.death",
+    "sounds": [ { "name": "minecraft:entity.frog.death", "type": "event", "pitch": 0.6 } ]
+  },
+  "entity.mudcat.eat": {
+    "subtitle": "subtitles.vintagehistory.mudcat.eat",
+    "sounds": [ { "name": "minecraft:entity.frog.eat", "type": "event", "pitch": 0.8 } ]
+  },
+  "entity.mudcat.expel": {
+    "subtitle": "subtitles.vintagehistory.mudcat.expel",
+    "sounds": [ { "name": "minecraft:block.mud.break", "type": "event", "pitch": 0.7 } ]
+  }
+}

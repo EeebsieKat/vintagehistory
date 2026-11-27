@@ -1,0 +1,26 @@
+{
+  "entity.vintagehistory.velociraptor": "Velociraptor",
+  "message.vintagehistory.raptor_theft": "A velociraptor snatched your %s!",
+  "subtitles.vintagehistory.velociraptor.ambient": "Velociraptor chirps",
+  "subtitles.vintagehistory.velociraptor.hurt": "Velociraptor hurts",
+  "subtitles.vintagehistory.velociraptor.death": "Velociraptor dies",
+  "subtitles.vintagehistory.velociraptor.hiss": "Velociraptor hisses",
+  "subtitles.vintagehistory.velociraptor.bite": "Velociraptor bites",
+
+  "entity.vintagehistory.mudcat": "Mudcat",
+  "subtitles.vintagehistory.mudcat.ambient": "Mudcat burbles",
+  "subtitles.vintagehistory.mudcat.hurt": "Mudcat hurts",
+  "subtitles.vintagehistory.mudcat.death": "Mudcat dies",
+  "subtitles.vintagehistory.mudcat.eat": "Mudcat munches",
+  "subtitles.vintagehistory.mudcat.expel": "Mudcat expels",
+
+  "itemGroup.vintagehistory": "Vintage History",
+
+  "item.vintagehistory.flyer_fossil": "Flyer Fossil",
+  "item.vintagehistory.carnivore_fossil": "Carnivore Fossil",
+  "item.vintagehistory.herbivore_fossil": "Herbivore Fossil",
+  "item.vintagehistory.aquatic_fossil": "Aquatic Fossil",
+  "item.vintagehistory.insect_fossil": "Insect Fossil",
+  "item.vintagehistory.mudcat_spawn_egg": "Mudcat Spawn Egg",
+  "item.vintagehistory.velociraptor_spawn_egg": "Velociraptor Spawn Egg"
+}

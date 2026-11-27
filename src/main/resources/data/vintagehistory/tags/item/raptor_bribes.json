@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:beef",
+    "minecraft:porkchop",
+    "minecraft:chicken",
+    "minecraft:mutton",
+    "minecraft:rabbit",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:bone",
+    "minecraft:stick",
+    "minecraft:string",
+    "minecraft:gold_ingot",
+    "minecraft:gold_nugget",
+    "minecraft:spider_eye",
+    "minecraft:rabbit_foot"
+  ]
+}
