@@ -23,6 +23,6 @@ public class RaptorTargetMobGoal extends NearestAttackableTargetGoal<LivingEntit
 
     @Override
     public boolean canUse() {
-        return RaptorConfig.ATTACK_MOBS.get() && !raptor.isAsleep() && !raptor.isCarryingLoot() && super.canUse();
+        return RaptorConfig.ATTACK_MOBS.get() && !raptor.isBaby() && !raptor.isAsleep() && !raptor.isCarryingLoot() && super.canUse();
     }
 }

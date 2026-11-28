@@ -21,8 +21,12 @@ public class VelociraptorRenderer extends GeoEntityRenderer<Velociraptor> {
 
     public VelociraptorRenderer(EntityRendererProvider.Context context) {
         super(context, new VelociraptorModel());
-        this.shadowRadius = 0.5F;
         addRenderLayer(new JawItemLayer(this));
+    }
+
+    @Override
+    protected float getShadowRadius(Velociraptor entity) {
+        return entity.getBbWidth() * 0.5F;
     }
 
     private static class JawItemLayer extends BlockAndItemGeoLayer<Velociraptor> {

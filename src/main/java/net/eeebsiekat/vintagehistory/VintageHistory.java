@@ -1,5 +1,6 @@
 package net.eeebsiekat.vintagehistory;
 
+import net.eeebsiekat.vintagehistory.block.ModBlocks;
 import net.eeebsiekat.vintagehistory.config.MudcatConfig;
 import net.eeebsiekat.vintagehistory.config.RaptorConfig;
 import net.eeebsiekat.vintagehistory.entity.ModEntities;
@@ -49,6 +50,7 @@ public class VintageHistory {
         ModEntities.register(modEventBus);
         ModSounds.register(modEventBus);
         ModItems.register(modEventBus);
+        ModBlocks.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         modContainer.registerConfig(ModConfig.Type.COMMON, RaptorConfig.SPEC, "vintagehistory-raptors.toml");

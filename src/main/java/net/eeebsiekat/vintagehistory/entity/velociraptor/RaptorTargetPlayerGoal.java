@@ -14,6 +14,7 @@ public class RaptorTargetPlayerGoal extends NearestAttackableTargetGoal<Player> 
     @Override
     public boolean canUse() {
         return !raptor.isAsleep()
+                && !raptor.isBaby()
                 && !raptor.isCarryingLoot()
                 && !raptor.hasTruce()
                 && super.canUse();

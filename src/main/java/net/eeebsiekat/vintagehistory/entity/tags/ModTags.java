@@ -19,4 +19,7 @@ public class ModTags {
     public static final TagKey<EntityType<?>> RAPTOR_IGNORES = TagKey.create(
             Registries.ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath(VintageHistory.MOD_ID, "raptor_ignores"));
+
+    public static final TagKey<Item> RAPTOR_FOOD = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(VintageHistory.MOD_ID, "raptor_food"));
 }

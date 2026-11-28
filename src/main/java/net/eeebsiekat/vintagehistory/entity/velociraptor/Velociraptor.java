@@ -62,6 +62,8 @@ public class Velociraptor extends Monster implements GeoEntity {
             SynchedEntityData.defineId(Velociraptor.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<ItemStack> DATA_LOOT =
             SynchedEntityData.defineId(Velociraptor.class, EntityDataSerializers.ITEM_STACK);
+    private static final EntityDataAccessor<Boolean> DATA_BABY =
+            SynchedEntityData.defineId(Velociraptor.class, EntityDataSerializers.BOOLEAN);
 
     private static final RawAnimation ANIM_IDLE = RawAnimation.begin().thenLoop("idle");
     private static final RawAnimation ANIM_WALK = RawAnimation.begin().thenLoop("walk");
@@ -70,10 +72,17 @@ public class Velociraptor extends Monster implements GeoEntity {
     private static final RawAnimation ANIM_HISS = RawAnimation.begin().thenPlayAndHold("hissing");
     private static final RawAnimation ANIM_BITE = RawAnimation.begin().then("bite", Animation.LoopType.PLAY_ONCE);
 
+    private static final int BABY_AGE_MIN = 20 * 60 * 10;  // 10 minutes
+    private static final int BABY_AGE_MAX = 20 * 60 * 15;  // 15 minutes
+    private static final int LOVE_DURATION = 20 * 60; // 60s
+
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private int sleepCooldown = 0;
     private int packMates = 0;
     private int truceTicks = 0;
+
+    private int babyAgeTicks;
+    private int loveTicks;
 
     public Velociraptor(EntityType<? extends Velociraptor> type, Level level) {
         super(type, level);
@@ -94,6 +103,7 @@ public class Velociraptor extends Monster implements GeoEntity {
         super.defineSynchedData(builder);
         builder.define(DATA_STATE, RaptorState.IDLE.ordinal());
         builder.define(DATA_LOOT, ItemStack.EMPTY);
+        builder.define(DATA_BABY, false);
     }
 
     public RaptorState getRaptorState() {
@@ -106,6 +116,28 @@ public class Velociraptor extends Monster implements GeoEntity {
 
     public boolean isAsleep() {
         return getRaptorState() == RaptorState.SLEEPING;
+    }
+
+    public boolean isBaby() {
+        return this.entityData.get(DATA_BABY);
+    }
+
+    public boolean isInLove() {
+        return loveTicks > 0;
+    }
+
+    public void resetLove() {
+        loveTicks = 0;
+    }
+
+    public void setBaby(boolean baby) {
+        this.entityData.set(DATA_BABY, baby);
+        if (!this.level().isClientSide) {
+            this.babyAgeTicks = baby
+                    ? this.random.nextInt(BABY_AGE_MAX - BABY_AGE_MIN) + BABY_AGE_MIN
+                    : 0;
+            refreshDimensions();
+        }
     }
 
     public int getSleepCooldown() {
@@ -138,6 +170,10 @@ public class Velociraptor extends Monster implements GeoEntity {
             tag.put("StolenItem", getStolenItem().save(this.registryAccess()));
         }
         tag.putInt("Truce", truceTicks);
+        tag.putBoolean("IsBaby", isBaby());
+        if (isBaby()) {
+            tag.putInt("BabyAge", babyAgeTicks);
+        }
     }
 
     @Override
@@ -151,6 +187,8 @@ public class Velociraptor extends Monster implements GeoEntity {
                 setRaptorState(RaptorState.FLEEING);
             }
         }
+        this.entityData.set(DATA_BABY, tag.getBoolean("IsBaby"));
+        babyAgeTicks = tag.getInt("BabyAge");
     }
 
     @Override
@@ -185,7 +223,24 @@ public class Velociraptor extends Monster implements GeoEntity {
             }
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
+        if (!isBaby() && isFood(held)) {
+            if (!this.level().isClientSide) {
+                held.consume(1, player);
+                this.loveTicks = LOVE_DURATION;
+                setRaptorState(RaptorState.IDLE);
+                this.playSound(SoundEvents.GENERIC_EAT, 1.0F, 0.8F);
+                if (this.level() instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(ParticleTypes.HEART,
+                            this.getX(), this.getEyeY() + 0.3, this.getZ(), 6, 0.4, 0.4, 0.4, 0.0);
+                }
+            }
+            return InteractionResult.sidedSuccess(this.level().isClientSide);
+        }
         return super.mobInteract(player, hand);
+    }
+
+    public boolean isFood(ItemStack stack) {
+        return stack.is(ModTags.RAPTOR_FOOD);
     }
 
     private void acceptBribe(Player player, ItemStack offered) {
@@ -235,6 +290,11 @@ public class Velociraptor extends Monster implements GeoEntity {
         if ((this.tickCount + this.getId()) % 20 == 0) {
             refreshPack();
         }
+        if (isBaby() && --babyAgeTicks <= 0) {
+            setBaby(false);
+            this.playSound(SoundEvents.GENERIC_EAT, 1.0F, 0.5F);
+        }
+        if (loveTicks > 0) loveTicks--;
     }
 
     // Targeting + pack sharing
@@ -287,6 +347,7 @@ public class Velociraptor extends Monster implements GeoEntity {
     private boolean canJoinPackHunt() {
         RaptorState state = getRaptorState();
         return getTarget() == null
+                && !isBaby()
                 && !isCarryingLoot()
                 && !hasTruce()
                 && state != RaptorState.FLEEING
@@ -350,7 +411,7 @@ public class Velociraptor extends Monster implements GeoEntity {
     }
 
     private void tryStealFrom(ServerPlayer player) {
-        if (isCarryingLoot() || player.isCreative() || player.isSpectator() || player.isBlocking()) {
+        if (isBaby() || isCarryingLoot() || player.isCreative() || player.isSpectator() || player.isBlocking()) {
             return;
         }
         if (this.random.nextFloat() >= RaptorConfig.STEAL_CHANCE.get()) {
@@ -379,7 +440,7 @@ public class Velociraptor extends Monster implements GeoEntity {
     }
 
     private void tryStealFromMob(LivingEntity victim) {
-        if (isCarryingLoot() || victim instanceof Player || !RaptorConfig.STEAL_FROM_MOBS.get()) {
+        if (isBaby() || isCarryingLoot() || victim instanceof Player || !RaptorConfig.STEAL_FROM_MOBS.get()) {
             return;
         }
         if (this.random.nextFloat() >= RaptorConfig.STEAL_CHANCE.get()) {
@@ -446,6 +507,7 @@ public class Velociraptor extends Monster implements GeoEntity {
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(0, new RaptorBarterGoal(this)); // priority 0 so it can interrupt fleeing
+        this.goalSelector.addGoal(1, new RaptorBreedGoal(this));
         this.goalSelector.addGoal(1, new RaptorSleepGoal(this));
         this.goalSelector.addGoal(1, new RaptorAlertGoal(this));
         this.goalSelector.addGoal(1, new RaptorFleeGoal(this));
@@ -469,6 +531,22 @@ public class Velociraptor extends Monster implements GeoEntity {
     }
 
     private PlayState handleMainAnimation(AnimationState<Velociraptor> state) {
+        Velociraptor raptor = state.getAnimatable();
+
+        if (raptor.isBaby()) {
+            // baby model only has idle / walk / run / sleep
+            switch (raptor.getRaptorState()) {
+                case SLEEPING:
+                    return state.setAndContinue(ANIM_SLEEP);
+                case HUNTING:
+                case FLEEING:
+                    return state.setAndContinue(state.isMoving() ? ANIM_RUN : ANIM_IDLE);
+                default:
+                    return state.setAndContinue(state.isMoving() ? ANIM_WALK : ANIM_IDLE);
+            }
+        }
+
+        // adult path (your existing switch, unchanged)
         switch (getRaptorState()) {
             case SLEEPING:
                 return state.setAndContinue(ANIM_SLEEP);
@@ -477,7 +555,7 @@ public class Velociraptor extends Monster implements GeoEntity {
             case HUNTING:
             case FLEEING:
                 return state.setAndContinue(state.isMoving() ? ANIM_RUN : ANIM_IDLE);
-            default: // includes BARTERING, which walks up to you
+            default:
                 return state.setAndContinue(state.isMoving() ? ANIM_WALK : ANIM_IDLE);
         }
     }

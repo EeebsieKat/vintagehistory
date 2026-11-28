@@ -46,7 +46,7 @@ authors="Eeebsiekat, Marrowbrench"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Vintage History is a mod to go along with Marrowbrench's main mod, Azul!
+Vintage History is a mod to go along with Sunkogal's main mod, Azul!
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
